@@ -1,11 +1,13 @@
-# Legacy order service (v1)
+# Сервис расчёта заказов
 
-An interactive order-pricing exercise. Run it with:
+Консольная программа рассчитывает скидку и стоимость доставки, сохраняет
+заказы в JSON, показывает список и статистику, отменяет и экспортирует заказы.
 
-```console
-python legacy_order.py
-```
+## Устройство проекта
 
-The first version keeps the complete application in one module and writes orders
-to `orders.json` in the current directory. Delivery prices, discount rates, and
-order statuses are currently defined in the application code.
+- `models.py` — типизированные модели заказа и перечисления.
+- `service.py` — проверка входных данных и расчёт цены без ввода-вывода.
+- `storage.py` — чтение и запись JSON через контекстные менеджеры.
+- `cli.py` — консольное меню, использующее сервис и хранилище.
+
+Начальная монолитная версия сохранена в первом коммите и помечена тегом `v1`.
