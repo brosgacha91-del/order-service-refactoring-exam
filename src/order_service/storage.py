@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
@@ -22,7 +22,7 @@ class JsonOrderRepository:
             order_id=uuid4().hex[:8],
             quote=quote,
             status=OrderStatus.CREATED,
-            created_at=datetime.now(timezone.utc),
+            created_at=datetime.now(UTC),
         )
         orders = self.list_orders()
         orders.append(record)
