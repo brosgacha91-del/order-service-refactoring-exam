@@ -2,7 +2,12 @@ from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from order_service.models import CustomerType, DeliveryMethod, OrderRequest
+from order_service.models import (
+    CustomerType,
+    DeliveryMethod,
+    OrderRequest,
+    OrderStatus,
+)
 from order_service.service import OrderService
 from order_service.storage import JsonOrderRepository
 
@@ -56,7 +61,7 @@ def _show_statistics(repository: JsonOrderRepository, output: OUTPUT) -> None:
     active_orders = [
         order
         for order in repository.list_orders()
-        if order.status.value != "cancelled"
+        if order.status is not OrderStatus.CANCELLED
     ]
     sales = sum((order.quote.total for order in active_orders), Decimal("0"))
     count = len(active_orders)
